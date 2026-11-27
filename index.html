@@ -113,6 +113,8 @@ dialog::backdrop{background:rgba(11,18,32,.6)}
 .pm input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
 .msg{font-size:14px;min-height:20px;margin-top:6px}
 .x{float:right;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--mu)}
+.pm input.tx{text-transform:none;font:500 16px "DM Sans",system-ui,sans-serif}
+.pm hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:12px 22px;font-size:15px;font-weight:700;z-index:50;display:none}
 </style>
 </head>
@@ -173,7 +175,7 @@ dialog::backdrop{background:rgba(11,18,32,.6)}
   <div class="tool">
    <button class="btn p" id="pick" type="button">Upload project folder<span class="pill" id="pp">PRO</span></button>
    <input type="file" id="folder" webkitdirectory multiple hidden>
-   <span class="mu">or paste code below. Pasting is free.</span>
+   <span class="mu">or paste code below. Pasting is free.</span><span class="mu" style="width:100%;font-size:13px">On a phone, select several files instead of a folder. Folder upload works best on a computer.</span>
   </div>
   <div class="drop" id="drop">Drop your project folder here</div>
   <label for="code" style="display:block;font-weight:700;margin-bottom:8px">Or paste code</label>
@@ -188,13 +190,18 @@ dialog::backdrop{background:rgba(11,18,32,.6)}
  <h3>Unlock the full scanner</h3>
  <p class="mu">Folder upload, score, how each hole gets hacked, fix prompts and “Copy all fixes”. One payment of <b id="pamt"></b>.</p>
  <img src="data:image/png;base64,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" alt="UPI payment QR code">
- <div class="upi" id="pupi"></div>
- <div class="row" style="justify-content:center;margin-top:10px"><a class="btn" id="plink" href="#">Open UPI app</a><button class="btn" id="pcp" type="button">Copy UPI ID</button></div>
  <ol>
-  <li>Scan the QR (or tap Open UPI app) and pay.</li>
-  <li id="pct">Send your payment screenshot to the site owner to get your unlock code.</li>
-  <li>Enter the code below.</li>
+  <li>Scan the QR with any UPI app and pay exactly <b id="pamt2"></b>.</li>
+  <li>Fill your name and the transaction ID (UTR) from your UPI app, then email the details to the site owner.</li>
+  <li>Once the payment is checked you get an unlock code. Enter it below.</li>
  </ol>
+ <label for="pn" style="font-weight:700">Your name</label>
+ <input class="tx" id="pn" autocomplete="name" placeholder="Your name">
+ <label for="pt" style="font-weight:700">Transaction ID (UTR)</label>
+ <input class="tx" id="pt" autocomplete="off" placeholder="From your UPI app after paying">
+ <div class="row" style="margin-top:0"><button class="btn" id="psend" type="button" style="flex:1">Email my payment details</button><button class="btn" id="pdc" type="button">Copy details</button></div>
+ <div class="msg" id="pm2" role="status"></div>
+ <hr>
  <label for="ucode" style="font-weight:700">Unlock code</label>
  <input id="ucode" placeholder="VG-XXXX-XXXX" autocomplete="off" spellcheck="false">
  <button class="btn p" id="uok" type="button" style="width:100%">Unlock</button>
@@ -238,7 +245,7 @@ dialog::backdrop{background:rgba(11,18,32,.6)}
 <footer><div class="w"><span>© 2026 VibeGuard</span><span>Pattern-based scanner. A first check, not a guarantee.</span></div></footer>
 
 <script>
-const CFG={price:199,upi:"9561616490@ibl",name:"KU GAURI MAHESH MHASAL",contact:"",contactHref:"",codes:["er42vi5f1n", "28wfc1v14pw", "1gmvk0y7sil", "1ce0kv60ppy", "1onu48tgxnz", "42puyam5p3", "1lzweze6hld", "j5niepgoo3", "17k401fb336", "i78syjk2tg"]};
+const CFG={price:199,contact:"mhasalgauri24@gmail.com",codes:["61gezvzkg0", "12b6csekq4v", "fg10niucdr", "2dd1co48z5w", "28uq1xm3gfe", "7pmu5750pz", "kgdhs4ddsk", "29xg70gnhs0", "1z0jkjldnz9", "ia721092bf"]};
 const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const H=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
@@ -276,6 +283,7 @@ allow read, write: if true;
 const hash = crypto.createHash("md5");
 el.innerHTML = userInput;`;
 
+if(location.hash==="#lock"){try{localStorage.removeItem("vg_unlocked")}catch(_){}}
 let paid=false;
 try{paid=localStorage.getItem("vg_unlocked")==="1"}catch(_){}
 let found=[],scanned=0;
@@ -366,12 +374,12 @@ function openPay(){
   $("pay").showModal();
 }
 $("pamt").textContent="₹"+CFG.price;
-$("pupi").textContent=CFG.upi;
-$("plink").href=`upi://pay?pa=${encodeURIComponent(CFG.upi)}&pn=${encodeURIComponent(CFG.name)}&am=${CFG.price}&cu=INR&tn=VibeGuard`;
-if(CFG.contact){$("pct").innerHTML=`Send your payment screenshot to <b>${E(CFG.contact)}</b> to get your unlock code.`}
+$("pamt2").textContent="₹"+CFG.price;
+const det=()=>{const n=$("pn").value.trim(),t=$("pt").value.trim();if(!n||t.length<8){$("pm2").style.color="#e11d48";$("pm2").textContent="Enter your name and the transaction ID first.";return null}return `Hello, I paid ₹${CFG.price} for VibeGuard.\nName: ${n}\nTransaction ID (UTR): ${t}\nPlease send my unlock code.`};
+$("psend").onclick=()=>{const b=det();if(!b)return;location.href=`mailto:${CFG.contact}?subject=${encodeURIComponent("VibeGuard unlock code")}&body=${encodeURIComponent(b)}`;$("pm2").style.color="#047857";$("pm2").textContent="Your mail app should open. Press send there. If it did not open, tap Copy details and email it to "+CFG.contact+"."};
+$("pdc").onclick=e=>{const b=det();if(b)cp(b,e.currentTarget)};
 $("px").onclick=()=>$("pay").close();
 $("pay").addEventListener("click",e=>{if(e.target===$("pay"))$("pay").close()});
-$("pcp").onclick=e=>cp(CFG.upi,e.currentTarget);
 $("uok").onclick=()=>{
   const v=$("ucode").value.trim().toUpperCase();
   if(CFG.codes.includes(H("VG|"+v))){
