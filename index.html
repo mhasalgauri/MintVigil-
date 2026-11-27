@@ -85,6 +85,35 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:14px;color:var(
 footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:860px){.hero .w,.grid3,.steps,.feat{grid-template-columns:1fr}nav ul{display:none}section{padding:68px 0}.float{right:0;position:relative;margin-top:-30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--g);color:#fff;border-radius:99px;padding:1px 8px;margin-left:8px}
+.btn.p .pill{background:#34d399;color:#0b1220}
+.tool{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.mu{color:var(--mu);font-size:15px}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:26px 18px;text-align:center;color:var(--mu);font-size:15px;margin-bottom:16px;background:#fafbfc;transition:.15s}
+.drop.on{border-color:var(--g);background:var(--gl);color:#065f46}
+.scorebox{display:flex;gap:22px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:18px;background:#fff}
+.ring{--p:0;--c:var(--g);width:104px;height:104px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#e9edf3 0);display:grid;place-items:center;flex:none}
+.ring b{width:80px;height:80px;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 38px "Instrument Serif",serif}
+.scorebox h4{font:400 28px "Instrument Serif",serif;margin-bottom:2px}
+.cnt{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cnt span{font-size:13px;font-weight:700;border-radius:99px;padding:2px 11px;background:#f1f3f7}
+.lockbox{background:#f1f3f7;border-radius:12px;padding:14px 16px;font-size:14px;color:var(--mu);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fd .fl{font:12.5px ui-monospace,Menlo,monospace;color:var(--mu);margin:2px 0 4px;word-break:break-all}
+.allbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+dialog{border:none;border-radius:24px;padding:0;max-width:460px;width:calc(100% - 28px);box-shadow:0 40px 80px -30px rgba(11,18,32,.6);color:var(--ink);font:400 16px/1.55 "DM Sans",system-ui,sans-serif}
+dialog::backdrop{background:rgba(11,18,32,.6)}
+.pm{padding:26px;max-height:92vh;overflow:auto}
+.pm h3{font-size:32px}
+.pm img{display:block;width:230px;max-width:70%;margin:14px auto 6px;border:1px solid var(--line);border-radius:12px}
+.upi{text-align:center;font:14px ui-monospace,Menlo,monospace;color:var(--mu);word-break:break-all}
+.pm ol{padding-left:20px;margin:14px 0;color:var(--mu);font-size:15px}
+.pm ol li{margin-bottom:4px}
+.pm input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:600 16px ui-monospace,Menlo,monospace;text-transform:uppercase;margin:6px 0 10px}
+.pm input:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.msg{font-size:14px;min-height:20px;margin-top:6px}
+.x{float:right;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--mu)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:12px 22px;font-size:15px;font-weight:700;z-index:50;display:none}
 </style>
 </head>
 <body>
@@ -131,22 +160,47 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <h2>From scary jargon to one paste</h2>
  <p class="l">No security degree needed. You stay in your AI editor the whole time.</p>
  <div class="steps">
-  <div class="step"><h3>Paste your code</h3><p>Drop in a file or a snippet. It is checked right in your browser.</p></div>
+  <div class="step"><h3>Add your code</h3><p>Upload your project folder or paste a snippet. It is checked right in your browser.</p></div>
   <div class="step"><h3>Read what is wrong</h3><p>Each problem comes with a short story of how a real attacker would use it, in plain English.</p></div>
   <div class="step"><h3>Copy the fix prompt</h3><p>Paste it into Cursor, Lovable or ChatGPT. It changes only what needs changing.</p></div>
  </div>
 </div></section>
 
 <section id="scan"><div class="w">
- <h2>Try it on your own code</h2>
- <p class="l">Paste anything below, or load a sample with problems in it. Nothing leaves this page.</p>
+ <h2>Scan your whole project</h2>
+ <p class="l">Upload your project folder or paste a file. 19 checks run right in your browser. Nothing leaves this page.</p>
  <div class="sc">
-  <label for="code" style="display:block;font-weight:700;margin-bottom:8px">Your code</label>
+  <div class="tool">
+   <button class="btn p" id="pick" type="button">Upload project folder<span class="pill" id="pp">PRO</span></button>
+   <input type="file" id="folder" webkitdirectory multiple hidden>
+   <span class="mu">or paste code below. Pasting is free.</span>
+  </div>
+  <div class="drop" id="drop">Drop your project folder here</div>
+  <label for="code" style="display:block;font-weight:700;margin-bottom:8px">Or paste code</label>
   <textarea id="code" spellcheck="false" placeholder="Paste a file here…"></textarea>
-  <div class="row"><button class="btn p" id="go">Scan code</button><button class="btn" id="demo">Load a sample with problems</button></div>
+  <div class="row"><button class="btn p" id="go" type="button">Scan code</button><button class="btn" id="demo" type="button">Load a sample with problems</button></div>
   <div id="res" aria-live="polite"></div>
  </div>
 </div></section>
+
+<dialog id="pay"><div class="pm">
+ <button class="x" id="px" aria-label="Close" type="button">×</button>
+ <h3>Unlock the full scanner</h3>
+ <p class="mu">Folder upload, score, how each hole gets hacked, fix prompts and “Copy all fixes”. One payment of <b id="pamt"></b>.</p>
+ <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAu4AAALuCAAAAADUdswWAAAT/UlEQVR42u3d27akqBJA0Ywe+f+/HOelT9fNUgRE0LleukftFBGWZJghEPkB3sI/mgB0B+gO0B2gO0B3gO4A3QG6A3QH6A7QHXQH6A7QHaA7QHeA7gDdAboDdAfoDtAddAfoDtAdoDtAd4DuAN0BugN0B+gO0B10B+gO0B2gO0B3gO4A3QG6A3QH6A7QHXQH6A7QHaA7QHeA7gDdAboDdAfoDtAdoDvoDtAdoDtAd4DuAN0BugN0B+gO0B2gO+gO0B2gO0B3gO4A3QG6A3QH6A7QHaA76A7QHaA7QHeA7gDdAboDdAfoDtAdoDvoDtAdoDtAd4DuAN0BugN0B+gO0B2gO97Od8xpolM5uVFi7p8mO9XnoJw8+McLmzSb2j6vLLytdY3uF7b4svWJRzUf3XEhSXeA7gDdAboDdAfoDtAd6Mh39AkrfuaNg3Ki8Ojcr1A0XU1bfvXgg9G9xeP8qXNMx75+dO+VCIkrC38AMVrOpPsCtw3E7gDdAboDdAfoDtD9X0Iv4j26+30RpXxvPHd0sjh3y95KfG4esl9M1QzU4hRpacYyKpr0KP+83xZxY8c+anRfIQjpn9K/4IWA2b4cJ+5Yj6oQuwN0B+gO0B2gO0B3gO4A3WvI3hmVn/Mp2a2kHp/7eLdik++qFa9aVTpbjt5IrEfuln2i8Ng4pDH/mnv1idKbafhC3kb3biNemz8QzAB0B+gO0B2gO0B3gO4A3XtR/PP+mPwqalg2q9qWfazYjrjG97Z5zft52pr1etvyog9ItBnd17q1QXeA7gDdQXeA7gDdAboDdAcm4casao4oPbI4s/njo1tzuLemYW8WnhVXe1TH/HdS7M8nLF7H+sQE8iysT0vH3vqWxFNH96y4p2KvR0pXhP9Ld2bbnZ+nryYrzpMjRqKkO0B3gO4A3QG6A3QH3QG6A3SvIoYcgo+O3eC7QrMcFFM6Xflg7ebyycxx+tRHJRZX8oBsqnieb/HFRiXBDE7fSoIZgO4A3QG6A3QH6A7QHXiI7rn5v/9RvChu28q8+5U4cQ19KjGq4r2OHlPiNt/hnvYvMq6UZevobLrC7G55tlT84IMHudTFck+CGQhmALoDdAfoDtAdoDtAd1xM0n0pwiUMOfcT7ovvDA2dpa3ftndwzYsHm0dXpOV7VXerxOyldpYW3pSnPTLgoaP75issceEoONuLIr7ehl+C2B1id4DuAN0BugN0B+gO0P0Oll3xczHiBbpH6R+z0MOtD+SJY05/MvZP2Os0Vc0Yfe7yThuwxmeygSPyNtuLt30ub7Om/Zqz0zEHS3FnW6vs1yI631RV7wsU17H7GLBwMPOqN/WEHmJ3gO4A3QG6A3QH3QG6A3TvRxT/4/BaNCF1MBvfySQv/ntxcrI4n3k0Ubh0YndWNEA23UsV2xq37VZcfEheOJgIZq68EfNNFyuYAegO0B2gO0B3gO4A3QG6H2Jy9RavSv1+12rn6O57zRzKiizm/sHb/9gpJXlUTPFC3qU56yg+y/BbTTBjIL/tNOO/WOiO24LGoDtAd4DuAN0BuoPuAN3fjIlLT+U7uqF7zV6sWes2z/+1YlZm8dEx5k6MK2+Cii2M26bJvn50f9Uu58sO+aZmA3QH6A7QHaA7QHfQfXH8vogX6S5XONloMfH4M2pf1f/OU55fzWLHM347JA4zd7F7vooZmJ/o3tnx++Wd8ut8zx5NIo2my/5/feINWdW8srw4fbb+3wgxoOiLWzwvvewcK/bEwUwKySF2B+gO0B2gO0B30B2gO0D3RmLj/+bg9a8lPDbnETmXSvvZ66wovPhdhehkQ83c2eLFtssXk/6cb7RO876z4s+mZo8Zdl+fvLWNMEB3gO4A3QG6A3QH6A7QHagi7kuz1ORXtw6vmVL92f/gZqY1d09dcdnZdEx8Tl9slnZD1nRYTSca3Qsb98o3bnKru3qt0D5vkx588Anp13l1zwW0eBVJd4DuAN0BugN0B+gO0B2VvGo616BthLcSkQd5m2jqmiv3Ld7PTmavltq87uh1sRWnOZjVm+c7MUbfc/8Mtr1tqGkTNodcYYxpqc+NpzlYsTnPVyKepfsUSJZO1s7j4yixOzyqAnQH6A7QHaA7QPdqXrUPLtbSPX777/Zf/6LfdjpzM8OzsY1nZqHZJ2bRxh9HZHFJcfRv+UeJUdq8m1eWxXf01sG598lcY7QYNDW7Yl3kg/ZrnNhdWmI22NUvC1z8QkXFvO/4tByT55vCgtcA3QG6A3QH6A7QHXQH6A7QvZHZthHOwn+rucJP/3JiSAM8rN/X2kZ484MVKz9X9XHxYtLnqxuflmuoSVP2Sgf3mlwsqzrtoPTp3sXZdDXm4IrdAbqD7gDdAboDdAfoDtD9vcw2k/NVv9p/53Xgx2rIB3NVS6cZx9E/1tc7NhNFcYF9/V9raFhZ/DAnP9tmtN/5bW980SFHDLF/maUfuz0dFVWZ4yWeWb+pVhndH08IJsTuAN0Buj8ogoHYneygO9lB9wVdTzcG3V8h+84v1Ml5uv+Zo/nbn6fPypdUMMuUt/L8ErrXDF4Haylny6mL95k+/UZA1Pv5d+V7Wd52sZdOfBfMLB/HZJWQ4hq6v0P2kigOdJ/P9oavcSM83deyvTVmTcJfgpcIesne0/bPmR3NQPdbh/Yuv0dk8p3u09ue3X58y+Q73Se3vWe5fKf7zLZn57wK3zv3VE4gyad47nXFXrU1SzsfHB1Fz5eXNFOMuWWyqRtKO2R80tXo3tHavLgyoZ3pfumAWvlk2VWK1M50f9FQ9WNRHAE83Z//xey9X7q/KQzlO93f9NDFd7q/x3a+0/1NtvOd7m+yne89mON99/6b2hZPRq05+te1A05Nmm1xtmA2enS/OWqyXMXJ7Rh9L5ve0drieUqAaJrmtMbP7hPXUjAzoE9/yQ71SBXJNtH9HtvzvJz1sibf6T657T0HZ77Tfb14f6ET0h3RqKjwne7PDWX+fIW3QzgDuvcxJbqrd4HvsX47032KECT7d+sUvsdk7XyDAnlbExTPNv10+uDmyc/Pfq38VSZa7pbNkrKPc1u/9hRnPnvNfn3W6D7bDZ/jy+g3vl8VzuQKPff6YGaVDsk5K/6qZ1+/zFwSSlzrey52o9N9ebLHMTHw5KD74NApZ6oM3XGxuGl4p/uLnouzc3mg+0pfC3Hr3Ud3XBtM9PFdNLOa7rHgwNWjUr+/MBb3VihG30x33qnDF7yO0e13sGJzcTf03HspOgjQazr7QT3iyk4aPjXbG5ET1CSmG0EEM+h43wi96f7eOybcMXR/EeKRMVhWaQ59O29CDKP7Ko+8MUc16I4hsYnQhu4A3Z8Xy6xXEY+qBX0UTb0ZTd/9FfnDPDPbOSa6F6L4HyvKOeiaip2HXzq6G7vGNGl27xDrzOABT9APeNKmu68mj6r465iV8/juppr+UfUtoUBuHbT/JiR7je5Pjmr4TXeA7s/+xUCr0N2TnVZ546Nq08Zf2VL4uhuZZkWrVLRzNJ3Q6D76izcMfS8KcDyqQuwO0B2gO0B3gO4A3QG6A/0YlVXdT9ht7WS79edPzZ83KnHw19wse63cS/nc0KaFx7PJgLdvI5wzVOJdb00NWmZ/jjYVzEDsDtAdoDtA94dhdgjdAbo/mLjp2OuLoztEWXS/fxRddGALA/KtXTfoJYIc0yxbmfPNbPr+B4+OOXXlvx0W/V9LiOJFxIvfLChunybf86m6G5TWD7j7L1ofT31n5sXe5/Q3oNgdoDsGPbeA7n5aEMvQ3fAOuvMddOc73fGpW/b2Rt+F7jWNNnzgKZ3qu79rbZQf3eRcdLM3Ot8TxbswR2n7FFclmloixgwHc4zunQal9cKDHFvlXKrsUV9VXiIY952Yn9+3q4z5BXkWdB8bA/YaGNnuURWgO0D3lYMJsQzdAbo/cHw1uNPdrYbpdM/7ejze5FwM6YblBoqctZcuXVn9YOb2fn2imzJRpeDO+SskLz8kWprvM8XtJ5hZlhxczBNCKLrXC3JT/9+1FFnS3SPj8AHacyrdX3iLmTJC9zcM76D7qr6fVV8o04QXgO9/7A0DPd1jif7vUcsTRRjcnxrMDJp91jrZcqiA0Xbith+CnnCrDRpDK3KXvQqvWOR505C4/3Ez+qndKxvadOrxjehRdarH1UdEMhPXk+7LdO8ywUTSne+vsd2jKt/ZTne+s53ufGc73ed+Kgu20/3xz3A/+X5ZPWzGSvct4+4oJy+/78RJHS/2vh9JDxZiPvCobR/cvEaLfIqO2VKR8u2ar205sfvVd3DMX+Lt36KCmQcJL9KgO9/ZPgWmd/T33RrudCc82QUzj+GXrZeC7XR/uvA/y9po6y/Hp2msgpkKH2Ng+VH/y13dypGg+9j4IH+fxmqVsNkUyFlNy6YS25J4DTvdRtVRxQ11kO6s+HP/Li6f/Tr8m8svM9dGTPE5v5D1bEGaYAalEU2h8oyl+2OE/1fnPGO6MZvuCwt/bghPvtN9eeH7PKaD7vMJX2k81+m+pvHBdbqD6jcx7zszL3tQy+e8GTNxz33f2aTjp+j+NbDJcdb4+pj3JYLZwoqabaij5YM1p2naHrlxbfAV7kQvAL9+wBO7wwMy3QG6A3QH6A7QHaA7QHeghhuzqkfpxTxdYtvM5PJ8S/ZuivI0bq/dgWuWAY/z1f00nfBNo3suUOJiDdB/yFrtCgUzuE3OoDtAd4DuAN0BuoPu78EyRXR/0bWaqvl6vtMqWb7o9P4EzeL0Yk2Wt9ey28VfPDdOJz0ovG2yrtG9tA9z9I3o20YwIyQH3QG6A3QH6A7QHaA7QHdg/FzV4jVqi8spPs0B2ekKawqaY5Pd2D9zRYcdZFVj9KVOMbo/K1H0gGRpPPWEghmI3QG6A3QH6A7QHaA7QHfgabpfmWXIGSpxdJ5sqXivy6nKP8fesdPlDyeZmh27bdr2CkLxlOpOE44PZ3PHxl+b1uIuPs3B5sGfhtNETmz5k4IZc1Una76JO0TsDrE7QHeA7gDdAboDdAfojkOWnS04/gf6G7cR3uywirnXja2WG8U0zfs+qFk2dXzbKxEVC3BXrKudTTUzuk8xNEreCmYAugN0B+gO0B2gO0B3gO7AT4yfq5qlf/0zr5NVOeD8a3mfz+cTGbv1ip1jturzyz9tfyB2W2Ivy/vj2IvTkPsrXhenTTc/+KNRxmfu/pnL9n3PoumEud+HZ+bS70y/z8OrjcL2yZODwdVEnD53HPSIYObK/vJlPmSgErsDdAfoDtAdoDtAd+DVuqfupvvypkX3D65wJ9ase5zTXtaomsV9Q1755OGmLbArFosunyD+Of/B8kPaNhgvbfzsdNk1s7mHyyd2h2AGoDtAd4DuAN0BugMv1v3GHKh5IE/t4tl0j13n4vF32p01i9HljB9WvqMt3uy6+Jy2PEsPqZlHXLEwdLGn0cnymjWyo3t9eu3HbMFrgO4A3QG6A3QH3QG6A3QH6L4uXh34j8dOYh8+V/WCTWTbZoQ2HZLdr6tiam359NYY0/ZZeoi5qsb55cfiib8b6A6xO0B3gO4A3QG6A3QH6D4NlssuJejexZqoOM+gNZfjvo6PuM++E5c9xU0QOdd4UDyDt2Zh6P0/1yS348rhoGIidcWc8vJ3DKLlampW2BbMPPRLFnQH6A7QHaA7QHfQHaA7QPcbkMjv33z7S4xvfrAXj13wuk3jvLBN27J9xStRZ0Ul9ze+jl5tFudPUzz3utcK24IZ+A6mO27HG5EA3QG6A3QH6A7QHXii7lKtKOXGbYTb1M79P/dff7p4TmfbBscHM2bjwuEiPp3ax+jua2D+VnlB+4jdIXYH6A7QHaA7QHeA7gDdO2KNyNe3yvC5qr121j1Im27mV4tnZVZMQY1eDdApl1qe7owLr+bKSchPHd1flQ2V+hXMAHQH6A7QHaA76A7Q/SX4MfCpzUf3DaRfn9p832mb5cQYkQ3lxNbnYv/g3d1C/7KzbnaXYC/9mlFlX/x5dLer2WrTGP2F8M8DBoG8rjrRrTZDbG88WxQfHZ17O56vOyB2B+gO0B2gO0B30B2gO0D3+cgbj+7PO19gGNUL38c30NEc5dxVrnjB64Oyy+c/byXWD44pLrx4HnpFm0ZF45ua/aaxZopx/lWvf9IddAfoDtAdoDtAd4DuAN2BfiybVS2e1pvnSzxadDpPH1yVXy0u/HO+8P36HExY73Y1FZ300tE9ilv3fInDmTeNW7OiQTadhu6YgWy5bcTuAN0BugN0B+gO0B10n5TX/ww+28XGA5rvu6pU2XIH5X4vbiYaD3KOFVvwHs0XjdHy7idvi7PFE48r79wkvjhXGNN+A40aqp/1LSp2x4viVbrDoypAd4DuAN0BugN0vx6bYb++Q4brHhccEkVHxP6kzaYlan8uOrNPD8efh53JYVbMkcuWds62KxxkX84qeXmHxO4Ho7Sc8jWgo8XjmiW0SydSl98PB0tfF1cySzu7okMEMwDdAboDdAfdAboDdAfoDtC9G3llOdn9NL2uYVB9cswV5ugr/InwIgmM7gDdAboDdAfoDtAdoDtAd4DuAN0BuoPuAN0BugN0B+gO0B2gO0B3gO4A3QG6g+4A3QG6A3QH6A7QHaA7QHeA7gDdAbqD7gDdAboDdAfoDtAdoDtAd4DuAN0BuoPuAN0BugN0B+gO0B2gO0B3gO4A3QG6A3QH3QG6A3QH6A7QHaA7QHeA7gDdAboDdAfdAboDdAfoDtAdoDtAd4DuAN0BugN0B90BugN0B+gO0B2gO0B3gO4A3QG6A3QH3QG6A3QH6A7QHaA7QHeA7gDdAboDdAfdAboDz+N/n4uAfuwt9F8AAAAASUVORK5CYII=" alt="UPI payment QR code">
+ <div class="upi" id="pupi"></div>
+ <div class="row" style="justify-content:center;margin-top:10px"><a class="btn" id="plink" href="#">Open UPI app</a><button class="btn" id="pcp" type="button">Copy UPI ID</button></div>
+ <ol>
+  <li>Scan the QR (or tap Open UPI app) and pay.</li>
+  <li id="pct">Send your payment screenshot to the site owner to get your unlock code.</li>
+  <li>Enter the code below.</li>
+ </ol>
+ <label for="ucode" style="font-weight:700">Unlock code</label>
+ <input id="ucode" placeholder="VG-XXXX-XXXX" autocomplete="off" spellcheck="false">
+ <button class="btn p" id="uok" type="button" style="width:100%">Unlock</button>
+ <div class="msg" id="um" role="status"></div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
 
 <section style="padding-top:0"><div class="w">
  <h2>Made for people who just want it fixed</h2>
@@ -162,8 +216,8 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
  <h2>Simple pricing</h2>
  <p class="l">Start free. Upgrade when you are shipping for real.</p>
  <div class="grid3">
-  <div class="card"><h3>Free</h3><div class="price">$0</div><ul><li>Paste-and-scan</li><li>Core rule set</li><li>Copy-paste fix prompts</li></ul><a class="btn" href="#scan">Start scanning</a></div>
-  <div class="card pop"><h3>Pro</h3><div class="price">$19<small> / month</small></div><ul><li>GitHub repo scanning</li><li>Full rule set + AI explanations</li><li>Scan history and re-checks</li></ul><a class="btn p" href="#scan">Get Pro</a></div>
+  <div class="card"><h3>Free</h3><div class="price">₹0</div><ul><li>Paste-and-scan</li><li>Score and problem list</li><li>All 19 checks</li></ul><a class="btn" href="#scan">Start scanning</a></div>
+  <div class="card pop"><h3>Pro</h3><div class="price" id="prp">₹199<small> / one-time</small></div><ul><li>Whole project folder upload</li><li>How each hole gets hacked</li><li>Fix prompts and “Copy all fixes”</li></ul><a class="btn p" href="#scan" data-pay>Unlock Pro</a></div>
   <div class="card"><h3>Team</h3><div class="price">$49<small> / month</small></div><ul><li>Unlimited repos</li><li>Scan on every pull request</li><li>Shared reports</li></ul><a class="btn" href="#scan">Talk to us</a></div>
  </div>
 </div></section>
@@ -184,8 +238,10 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <footer><div class="w"><span>© 2026 VibeGuard</span><span>Pattern-based scanner. A first check, not a guarantee.</span></div></footer>
 
 <script>
+const CFG={price:199,upi:"9561616490@ibl",name:"KU GAURI MAHESH MHASAL",contact:"",contactHref:"",codes:["1qh79zbocyj", "sfz4pyzzw8", "192c642dmiq", "yqfosw5hbp", "1hu9az319x7", "1ltpoz9cp3a", "i2n4iflkdy", "1hhqh1o5rxv", "1j0z4kdrpxb", "26dfilzwxmk"]};
 const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const M=s=>s.length>12?s.slice(0,5)+"••••••"+s.slice(-3):"••••••";
+const $=id=>document.getElementById(id);
+const H=s=>{let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)};
 const SV={crit:["CRITICAL","#e11d48"],high:["HIGH","#ea7a0c"],med:["MEDIUM","#b88700"]};
 const R=[
 ["crit",/sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}/,1,"AI API key written in the code","Anyone who opens your site can copy this key and run their own AI usage on your bill.","Remove this key from the code and store it as a server-side environment variable. Call the AI only from a backend route, never from the browser. Then revoke this key and create a new one."],
@@ -196,7 +252,17 @@ const R=[
 ["high",/(using|with\s+check)\s*\(\s*true\s*\)/i,0,"Supabase policy allows everybody","The policy exists but its condition is always true, so it protects nothing.","Replace using (true) with a real condition like auth.uid() = user_id, and add the same condition to with check."],
 ["high",/localStorage\.getItem\(\s*['"`](is_?admin|role|isLoggedIn)['"`]\s*\)/i,0,"Admin or login check only happens in the browser","Users can edit their own browser storage. One line in the console makes anyone an admin.","Move the admin and login check to the server. Verify the session on every protected API route and read the user’s role from the database. Keep the frontend check only for hiding buttons."],
 ["high",/\b(query|execute|raw)\s*\(\s*(`[^`]*\$\{|f["'])/,0,"User input is glued into a database query","An attacker types a database command into a form field and can read or delete your data (SQL injection).","Rewrite this query to use parameters, for example query('select * from items where name = $1', [name]), and never build SQL by joining strings."],
-["high",/dangerouslyAllowBrowser\s*:\s*true/,0,"AI SDK is called straight from the browser","Calling AI from the browser means the key travels to every visitor.","Move this AI call into a server route such as /api/chat that reads the key from an environment variable, add a login check and rate limiting, and have the frontend call that route."]
+["high",/dangerouslyAllowBrowser\s*:\s*true/,0,"AI SDK is called straight from the browser","Calling AI from the browser means the key travels to every visitor.","Move this AI call into a server route such as /api/chat that reads the key from an environment variable, add a login check and rate limiting, and have the frontend call that route."],
+["high",/AIza[0-9A-Za-z_-]{35}/,1,"Google API key written in the code","Anyone can copy this key from your page and use your Google quota, which can end up on your bill.","Remove this key from the code, load it from an environment variable on the server, and restrict it by website address or API in the Google Cloud console. Then delete this key and create a new one."],
+["crit",/AKIA[0-9A-Z]{16}/,1,"Amazon AWS access key in the code","With this key a stranger can reach your cloud account, start servers and read your files.","Remove the key from the code, use an IAM role or server environment variables instead, and deactivate this key in the AWS console right away."],
+["crit",/-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/,0,"Private key file inside the project","A private key is the master password for a server or for signing. Anyone who sees the project can pretend to be you.","Delete this key from the project and from git history, add the file name to .gitignore, and generate a new key pair because the old one is exposed."],
+["high",/eyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{15,}/,1,"Access token pasted into the code","A signed token in the code works like a ready-made login. If it is a service or admin token, anyone can use it.","Remove this token from the code and read it from a server-side environment variable. If it is a Supabase service_role or other admin token, rotate it. Only the public anon key may appear in the frontend."],
+["high",/\beval\s*\(|new\s+Function\s*\(/,0,"Text is run as code (eval)","If any part of that text comes from a user, an attacker can make your app run their own code.","Remove eval and new Function. Replace them with normal functions, a lookup table or JSON.parse so user text is never executed as code."],
+["high",/dangerouslySetInnerHTML|\.innerHTML\s*=\s*[^'"`;\s]/,0,"Raw text is put straight into the page","If the text contains a script, it runs in your visitors’ browsers and can steal their login (XSS).","Stop inserting raw HTML. Use textContent or normal React rendering. If HTML is truly needed, clean it first with a library such as DOMPurify."],
+["med",/Access-Control-Allow-Origin['"]?\s*[:,]\s*['"]\*['"]|origin\s*:\s*['"]\*['"]|\bcors\(\s*\)/,0,"Any website may call your API (open CORS)","Any other website can send requests to your API from your users’ browsers.","Change CORS to allow only my real website address instead of *, and never combine open CORS with cookies or logins."],
+["high",/(password|passwd|secret|api_?key|token)['"]?\s*[:=]\s*['"](?!sk-|sk_live|AIza|eyJ)[^'"\s]{8,}['"]/i,0,"Password or secret typed into the code","Anyone who can read the code or the project can read this value.","Move this value out of the code into an environment variable and load it on the server. Change the value because it has already been seen."],
+["med",/Math\.random\(\)[^\n]*(token|session|password|secret|otp|reset)|(token|session|password|secret|otp|reset)[^\n]*Math\.random\(\)/i,0,"Guessable random numbers used for security","Math.random is predictable. An attacker can guess login tokens or reset codes made with it.","Replace Math.random with crypto.randomBytes on the server or crypto.getRandomValues in the browser for every token, code or session id."],
+["med",/createHash\(\s*['"](md5|sha1)['"]\s*\)|hashlib\.(md5|sha1)\s*\(|\b(md5|sha1)\s*\(\s*(req|password|pass)/i,0,"Weak password hashing","MD5 and SHA-1 are broken for passwords. If your database leaks, passwords are cracked within minutes.","Hash passwords with bcrypt, scrypt or argon2 with a per-user salt, never MD5 or SHA-1, and make existing users reset their passwords."]
 ];
 const SAMPLE=`const client = new OpenAI({
   apiKey: "sk-proj-abcdEFGH1234ijklMNOP5678qrstUV",
@@ -206,31 +272,142 @@ const isAdmin = localStorage.getItem("isAdmin");
 const rows = await pool.query(\`select * from items where name = '\${req.query.name}'\`);
 NEXT_PUBLIC_SERVICE_ROLE_KEY=abc123
 create policy "all" on orders for select using (true);
-allow read, write: if true;`;
-let found=[];
-function scan(t){
+allow read, write: if true;
+const hash = crypto.createHash("md5");
+el.innerHTML = userInput;`;
+
+let paid=false;
+try{paid=localStorage.getItem("vg_unlocked")==="1"}catch(_){}
+let found=[],scanned=0;
+
+function scan(files){
   const o=[];
-  t.split("\n").forEach((ln,i)=>R.forEach(r=>{const m=ln.match(r[1]);if(m)o.push({sv:r[0],t:r[3],h:r[4],f:r[5],line:i+1})}));
+  files.forEach(f=>f.text.split("\n").forEach((ln,i)=>{
+    if(ln.length>3000)ln=ln.slice(0,3000);
+    R.forEach(r=>{if(r[1].test(ln))o.push({sv:r[0],t:r[3],h:r[4],f:r[5],file:f.name,line:i+1})});
+  }));
+  const ord={crit:0,high:1,med:2};
+  o.sort((a,b)=>ord[a.sv]-ord[b.sv]);
   return o;
 }
-const pr=x=>`In my project there is a security problem on line ${x.line}: ${x.t}.\n\n${x.f}\n\nChange only what is needed to fix this. Afterwards explain in simple words what you changed and what I must do by hand, such as rotating a leaked key.`;
+const score=a=>Math.max(0,100-a.reduce((s,x)=>s+(x.sv==="crit"?25:x.sv==="high"?12:5),0));
+const pr=x=>`In my project there is a security problem in ${x.file} on line ${x.line}: ${x.t}.\n\n${x.f}\n\nChange only what is needed to fix this. Afterwards explain in simple words what you changed and what I must do by hand, such as rotating a leaked key.`;
+const prAll=a=>`Please fix all of these security problems in my project, one by one. Change only what is needed for each.\n\n`+a.map((x,i)=>`${i+1}. [${SV[x.sv][0]}] ${x.file}, line ${x.line}: ${x.t}.\n   ${x.f}`).join("\n\n")+`\n\nAfterwards, list in simple words what you changed and what I must do by hand, such as rotating every key that was exposed.`;
+
+async function cp(t,b){
+  try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
+  if(b){const o=b.textContent;b.textContent="Copied";setTimeout(()=>b.textContent=o,1500)}
+}
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+
 function show(){
-  const t=document.getElementById("code").value,res=document.getElementById("res");
-  if(!t.trim()){res.innerHTML='<p style="color:#586174">Paste some code first, or load the sample.</p>';return}
-  found=scan(t);
-  if(!found.length){res.innerHTML='<div class="sum">No common mistakes found.</div><p style="color:#586174">That is a good sign, not a guarantee. Review auth and database rules by hand before launch.</p>';return}
-  let h=`<div class="sum">${found.length} problem${found.length>1?"s":""} found</div>`;
-  found.forEach((x,i)=>{h+=`<div class="fd" style="--c:${SV[x.sv][1]}"><span class="sv">${SV[x.sv][0]} · line ${x.line}</span><h4>${E(x.t)}</h4><div class="hk"><b>How it gets hacked:</b> ${E(x.h)}</div><div class="pr">${E(pr(x))}</div><button class="btn" data-i="${i}">Copy fix prompt</button></div>`});
+  const res=$("res");
+  const n=found.length,sc=score(found);
+  const col=sc>=80?"#10b981":sc>=50?"#ea7a0c":"#e11d48";
+  const lab=sc>=90?"Looking good":sc>=70?"Needs attention":sc>=40?"Risky":"Dangerous";
+  const c={crit:0,high:0,med:0};found.forEach(x=>c[x.sv]++);
+  let h=`<div class="scorebox"><div class="ring" style="--p:${sc};--c:${col}"><b>${sc}</b></div><div><h4>${lab}</h4><div class="mu">${scanned} file${scanned===1?"":"s"} scanned · ${n} problem${n===1?"":"s"} found</div><div class="cnt"><span style="color:#e11d48">${c.crit} critical</span><span style="color:#ea7a0c">${c.high} high</span><span style="color:#b88700">${c.med} medium</span></div></div></div>`;
+  if(!n){res.innerHTML=h+`<p class="mu">No common mistakes found. That is a good sign, not a guarantee. Review auth and database rules by hand before launch.</p>`;return}
+  if(paid)h+=`<div class="allbar"><button class="btn p" id="all" type="button">Copy all fixes</button></div>`;
+  else h+=`<div class="lockbox" style="margin-bottom:16px"><span>See how each hole gets hacked and copy the fixes, including “Copy all fixes”.</span><button class="btn p" type="button" data-pay>Unlock for ₹${CFG.price}</button></div>`;
+  found.forEach((x,i)=>{
+    h+=`<div class="fd" style="--c:${SV[x.sv][1]}"><span class="sv">${SV[x.sv][0]}</span><div class="fl">${E(x.file)} · line ${x.line}</div><h4>${E(x.t)}</h4>`;
+    if(paid)h+=`<div class="hk"><b>How it gets hacked:</b> ${E(x.h)}</div><div class="pr">${E(pr(x))}</div><button class="btn" data-i="${i}" type="button">Copy fix prompt</button>`;
+    else h+=`<div class="lockbox"><span>Explanation and fix prompt are locked.</span><button class="btn" type="button" data-pay>Unlock</button></div>`;
+    h+=`</div>`;
+  });
   res.innerHTML=h;
 }
-document.getElementById("go").onclick=show;
-document.getElementById("demo").onclick=()=>{document.getElementById("code").value=SAMPLE;show()};
-document.getElementById("res").onclick=async e=>{
-  const b=e.target.closest("[data-i]");if(!b)return;
-  const t=pr(found[+b.dataset.i]);
-  try{await navigator.clipboard.writeText(t)}catch(_){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
-  const o=b.textContent;b.textContent="Copied";setTimeout(()=>b.textContent=o,1500);
+function run(files){
+  scanned=files.length;found=scan(files);show();
+  $("res").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+const SKIPD=new Set(["node_modules",".git","dist","build",".next",".vercel",".cache","coverage","vendor","__pycache__",".venv","venv",".turbo"]);
+const EXT=/\.(js|jsx|ts|tsx|mjs|cjs|json|html?|vue|svelte|py|rb|php|go|java|kt|rs|sql|ya?ml|toml|sh|env|rules|config|conf|md|txt|ini|cfg|prisma|graphql)$/i;
+const LOCK=/(^|\/)(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|bun\.lockb?)$|\.min\.(js|css)$/i;
+async function prep(list){
+  const out=[];
+  for(const f of list){
+    const p=f._p||f.webkitRelativePath||f.name;
+    const parts=p.split("/");
+    if(parts.slice(0,-1).some(d=>SKIPD.has(d)))continue;
+    const base=parts[parts.length-1];
+    if(LOCK.test(p)||!(EXT.test(base)||/^\.env/.test(base)))continue;
+    if(f.size>1500000)continue;
+    if(out.length>=4000)break;
+    try{out.push({name:p,text:await f.text()})}catch(_){}
+  }
+  return out;
+}
+async function handleFiles(list){
+  if(!list.length){toast("No files found");return}
+  $("res").innerHTML='<p class="mu">Scanning…</p>';
+  const fs=await prep(list);
+  if(!fs.length){$("res").innerHTML='<p class="mu">No code files found in that folder.</p>';return}
+  run(fs);
+}
+async function walk(en,path,out){
+  if(en.isFile){await new Promise(r=>en.file(f=>{f._p=path+f.name;out.push(f);r()},r))}
+  else if(en.isDirectory){
+    if(SKIPD.has(en.name))return;
+    const rd=en.createReader();let b;
+    do{b=await new Promise((r,j)=>rd.readEntries(r,j));for(const e of b)await walk(e,path+en.name+"/",out)}while(b.length);
+  }
+}
+
+function lockUI(){
+  $("pp").style.display=paid?"none":"";
+  $("drop").textContent=paid?"Drop your project folder here":"Drop your project folder here (Pro)";
+}
+function openPay(){
+  if(paid){toast("Already unlocked");return}
+  $("um").textContent="";$("ucode").value="";
+  $("pay").showModal();
+}
+$("pamt").textContent="₹"+CFG.price;
+$("pupi").textContent=CFG.upi;
+$("plink").href=`upi://pay?pa=${encodeURIComponent(CFG.upi)}&pn=${encodeURIComponent(CFG.name)}&am=${CFG.price}&cu=INR&tn=VibeGuard`;
+if(CFG.contact){$("pct").innerHTML=`Send your payment screenshot to <b>${E(CFG.contact)}</b> to get your unlock code.`}
+$("px").onclick=()=>$("pay").close();
+$("pay").addEventListener("click",e=>{if(e.target===$("pay"))$("pay").close()});
+$("pcp").onclick=e=>cp(CFG.upi,e.currentTarget);
+$("uok").onclick=()=>{
+  const v=$("ucode").value.trim().toUpperCase();
+  if(CFG.codes.includes(H("VG|"+v))){
+    paid=true;try{localStorage.setItem("vg_unlocked","1")}catch(_){}
+    $("pay").close();lockUI();if(found.length||scanned)show();toast("Unlocked. Full scanner is ready.");
+  }else{$("um").style.color="#e11d48";$("um").textContent="That code is not valid. Check it and try again."}
 };
+$("ucode").addEventListener("keydown",e=>{if(e.key==="Enter")$("uok").click()});
+document.addEventListener("click",e=>{if(e.target.closest("[data-pay]")){e.preventDefault();openPay()}});
+
+$("pick").onclick=()=>{paid?$("folder").click():openPay()};
+$("folder").onchange=e=>{handleFiles([...e.target.files]);e.target.value=""};
+const dr=$("drop");
+["dragenter","dragover"].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.add("on")}));
+["dragleave","drop"].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove("on")}));
+dr.addEventListener("drop",async e=>{
+  if(!paid){openPay();return}
+  const items=[...(e.dataTransfer.items||[])].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry()).filter(Boolean);
+  const out=[];
+  if(items.length){for(const en of items)await walk(en,"",out)}else out.push(...e.dataTransfer.files);
+  handleFiles(out);
+});
+$("go").onclick=()=>{
+  const t=$("code").value;
+  if(!t.trim()){$("res").innerHTML='<p class="mu">Paste some code first, or load the sample.</p>';return}
+  run([{name:"pasted code",text:t}]);
+};
+$("demo").onclick=()=>{$("code").value=SAMPLE;$("go").click()};
+$("res").onclick=e=>{
+  const b=e.target.closest("[data-i]");
+  if(b)return cp(pr(found[+b.dataset.i]),b);
+  const a=e.target.closest("#all");
+  if(a)cp(prAll(found),a);
+};
+lockUI();
+
 </script>
 </body>
 </html>
